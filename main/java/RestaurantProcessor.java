@@ -33,6 +33,18 @@ public class RestaurantProcessor {
     }
 
 
+    /** Finds a restaurant by name in the ratings data and joins it with its inspection. */
+    public Optional<RestaurantSummary> getRestaurantInfo(String name) {
+        requireNonBlank(name, "Restaurant name");
+        for (Rating r : ratings) {
+            if (sameText(r.restaurant, name)) {
+                return Optional.of(buildSummary(r));
+            }
+        }
+        return Optional.empty();
+    }
+
+
     public List<RestaurantSummary> getRestaurantsInNeighborhood(String neighborhood) {
         requireNonBlank(neighborhood, "Neighborhood");
 
@@ -51,12 +63,7 @@ public class RestaurantProcessor {
             }
         }
 
-        results.sort(new Comparator<RestaurantSummary>() {
-            @Override
-            public int compare(RestaurantSummary a, RestaurantSummary b) {
-                return a.restaurant.compareToIgnoreCase(b.restaurant);
-            }
-        });
+        results.sort((a, b) -> a.restaurant.compareToIgnoreCase(b.restaurant));
         return results;
     }
 
@@ -83,8 +90,9 @@ public class RestaurantProcessor {
                 r.restaurant, street, r.zip, r.cuisine, r.rating, r.priceLevel, grade, score);
     }
 
+    /** Compares two names ignoring upper/lower case and leading/trailing spaces. */
     static boolean sameText(String a, String b) {
-        return a != null && b != null && a.equals(b);
+        return a != null && b != null && a.trim().equalsIgnoreCase(b.trim());
     }
 
     private static void requireNonBlank(String value, String label) {
