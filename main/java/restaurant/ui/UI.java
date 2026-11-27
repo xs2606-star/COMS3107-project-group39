@@ -17,22 +17,46 @@ public class UI {
     public void doInspectionForRestaurant(Scanner scanner){
         System.out.println("Enter a restaurant name: ");
         String name = scanner.nextLine().trim();
-        Optional<Inspection> inspection = processor.getInspectionForRestaurant(name.toUpperCase());
-        System.out.println(inspection.get());
+        if (name.isEmpty()) {
+            System.out.println("No data found");
+            return;
+        }
+        Optional<Inspection> inspection = processor.getInspectionForRestaurant(name);
+        if (inspection.isPresent()) {
+            System.out.println(inspection.get());
+        } else {
+            System.out.println("No data found");
+        }
     }
 
     public void doRestaurantInfo(Scanner scanner){
         System.out.println("Enter a restaurant name: ");
         String name = scanner.nextLine().trim();
+        if (name.isEmpty()) {
+            System.out.println("No data found");
+            return;
+        }
         Optional<RestaurantSummary> summary = processor.getRestaurantInfo(name);
-        System.out.println(summary.get());
+        if (summary.isPresent()) {
+            System.out.println(summary.get());
+        } else {
+            System.out.println("No data found");
+        }
     }
 
     public void doRestaurantsInNeighborhood(Scanner scanner){
         System.out.println("Enter a neighborhood name: ");
         String name = scanner.nextLine().trim();
+        if (name.isEmpty()) {
+            System.out.println("No data found");
+            return;
+        }
         List<RestaurantSummary> list = processor.getRestaurantsInNeighborhood(name);
-        list.forEach(r -> System.out.println(r));
+        if (list.isEmpty()) {
+            System.out.println("No data found");
+        } else {
+            list.forEach(r -> System.out.println(r));
+        }
     }
 
     public void showMenu(){
@@ -45,15 +69,17 @@ public class UI {
         while (true){
             showMenu();
             System.out.println("Hello! Please select an option: ");
-            int option = Integer.parseInt(scanner.nextLine().trim());
-            if (option == 1){
+            String option = scanner.nextLine().trim();
+            if (option.equals("1")){
                 doInspectionForRestaurant(scanner);
-            } else if (option == 2){
+            } else if (option.equals("2")){
                 doRestaurantInfo(scanner);
-            } else if (option == 3){
+            } else if (option.equals("3")){
                 doRestaurantsInNeighborhood(scanner);
-            } else if (option == 0){
+            } else if (option.equals("0")){
                 break;
+            } else {
+                System.out.println("Invalid selection");
             }
         }
 
