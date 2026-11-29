@@ -59,8 +59,40 @@ public class UI {
         }
     }
 
+    public void doRestaurantsByNeighborhoodAndCuisine(Scanner scanner){
+        System.out.println("Enter a neighborhood name: ");
+        String neighborhood = scanner.nextLine().trim();
+        System.out.println("Enter a cuisine type: ");
+        String cuisine = scanner.nextLine().trim();
+        if (neighborhood.isEmpty() || cuisine.isEmpty()) {
+            System.out.println("No restaurants found");
+            return;
+        }
+        List<RestaurantSummary> list = processor.getRestaurantsByNeighborhoodAndCuisine(neighborhood, cuisine);
+        if (list.isEmpty()) {
+            System.out.println("No restaurants found");
+        } else {
+            list.forEach(r -> System.out.println(r));
+        }
+    }
+
+    public void doBestRestaurantsByCuisine(Scanner scanner){
+        System.out.println("Enter a neighborhood name: ");
+        String neighborhood = scanner.nextLine().trim();
+        if (neighborhood.isEmpty()) {
+            System.out.println("No restaurants found");
+            return;
+        }
+        List<RestaurantSummary> list = processor.getBestRestaurantsByCuisine(neighborhood);
+        if (list.isEmpty()) {
+            System.out.println("No restaurants found");
+        } else {
+            list.forEach(r -> System.out.println(r));
+        }
+    }
+
     public void showMenu(){
-        System.out.println("1: Show inspection for restaurant\n2: Show restaurant info\n3: Get restaurants in neighborhood\n0: Exit");
+        System.out.println("1: Show inspection for restaurant\n2: Show restaurant info\n3: Get restaurants in neighborhood\n4: Search by neighborhood and cuisine\n5: Best restaurants by cuisine in neighborhood\n0: Exit");
     }
 
     public void start() {
@@ -76,6 +108,10 @@ public class UI {
                 doRestaurantInfo(scanner);
             } else if (option.equals("3")){
                 doRestaurantsInNeighborhood(scanner);
+            } else if (option.equals("4")){
+                doRestaurantsByNeighborhoodAndCuisine(scanner);
+            } else if (option.equals("5")){
+                doBestRestaurantsByCuisine(scanner);
             } else if (option.equals("0")){
                 break;
             } else {

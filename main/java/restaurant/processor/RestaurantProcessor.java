@@ -76,6 +76,67 @@ public class RestaurantProcessor {
         return results;
     }
 
+    /**
+     * New Feature #1: restaurants in a neighborhood that serve a given cuisine,
+     * in alphabetical order by restaurant name.
+     */
+    public List<RestaurantSummary> getRestaurantsByNeighborhoodAndCuisine(String neighborhood, String cuisine) {
+        requireNonBlank(neighborhood, "Neighborhood");
+        requireNonBlank(cuisine, "Cuisine");
+
+        // getRestaurantsInNeighborhood already returns the list sorted by name
+        List<RestaurantSummary> results = new ArrayList<>();
+        for (RestaurantSummary s : getRestaurantsInNeighborhood(neighborhood)) {
+            if (sameText(s.cuisine, cuisine)) {
+                results.add(s);
+            }
+        }
+        return results;
+    }
+
+    /**
+     * New Feature #2: for each cuisine in a neighborhood, the restaurant(s) with
+     * the highest review rating. Ties are all included. Restaurants whose rating
+     * is missing or not a number are skipped since they can't be compared.
+     * The result is ordered by cuisine, then by restaurant name.
+     */
+    public List<RestaurantSummary> getBestRestaurantsByCuisine(String neighborhood) {
+        requireNonBlank(neighborhood, "Neighborhood");
+
+        Map<String, Double> bestRating = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        Map<String, List<RestaurantSummary>> bestRestaurants = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+
+        for (RestaurantSummary s : getRestaurantsInNeighborhood(neighborhood)) {
+            if (s.cuisine == null || s.cuisine.isBlank() || s.rating == null) {
+                continue;
+            }
+
+            double rating;
+            try {
+                rating = Double.parseDouble(s.rating.trim());
+            } catch (NumberFormatException e) {
+                continue;
+            }
+
+            String cuisine = s.cuisine.trim();
+            Double best = bestRating.get(cuisine);
+            if (best == null || rating > best) {
+                List<RestaurantSummary> list = new ArrayList<>();
+                list.add(s);
+                bestRating.put(cuisine, rating);
+                bestRestaurants.put(cuisine, list);
+            } else if (rating == best) {
+                bestRestaurants.get(cuisine).add(s);
+            }
+        }
+
+        List<RestaurantSummary> results = new ArrayList<>();
+        for (List<RestaurantSummary> list : bestRestaurants.values()) {
+            results.addAll(list);
+        }
+        return results;
+    }
+
     // ---------------------------------------------------------------------
     // Helpers
     // ---------------------------------------------------------------------
