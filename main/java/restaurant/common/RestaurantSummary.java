@@ -1,6 +1,5 @@
 package restaurant.common;
 
-import restaurant.ui.UI;
 /** What the UI receives for features 2 and 3: one restaurant with both of its ratings. */
 public class RestaurantSummary {
     public final String restaurant;
