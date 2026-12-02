@@ -1,3 +1,6 @@
+import restaurant.common.Inspection;
+import restaurant.data.InspectionReader;
+import restaurant.data.RatingReader;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 

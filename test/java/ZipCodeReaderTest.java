@@ -1,3 +1,8 @@
+import restaurant.common.ZipCode;
+import restaurant.data.InspectionReader;
+import restaurant.data.RatingReader;
+import restaurant.data.ZipCodeReader;
+import restaurant.processor.RestaurantProcessor;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
